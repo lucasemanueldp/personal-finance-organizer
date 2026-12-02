@@ -14,11 +14,6 @@ public class ServicoTransacao {
     
     //MÉTODOS
     public void verificaCadastro(Transacao t) {
-        if (!t.getCategoria().equalsIgnoreCase("Receita") &&
-               !t.getCategoria().equalsIgnoreCase("Despesa")) {
-            throw new IllegalArgumentException("Categoria inválida. " +
-                    "Digite Receita ou Despesa.");
-        }
         if (t.getValor() <= 0) {
             throw new IllegalArgumentException("O valor precisa ser maior que zero " +
                     "(ex.: 150,00).");
@@ -34,7 +29,7 @@ public class ServicoTransacao {
         ArrayList <Transacao> transacoes = this.repositorio.listar();
         double saldo= 0;
         for (int i=0; i< transacoes.size(); i++) {
-            if(transacoes.get(i).getCategoria().equalsIgnoreCase("Receita")) {
+            if(transacoes.get(i).getTipo() == TipoTransacao.RECEITA) {
                 saldo = saldo + transacoes.get(i).getValor();
             }else {
                 saldo = saldo - transacoes.get(i).getValor();
@@ -57,13 +52,13 @@ public class ServicoTransacao {
 
     public List<Transacao> listarReceitas() {
         return this.repositorio.listar().stream()
-                .filter(t -> t.getCategoria().equalsIgnoreCase("Receita"))
+                .filter(t -> t.getTipo() == TipoTransacao.RECEITA)
                 .toList();
 
     }
     public List<Transacao> listarDespesas() {
         return this.repositorio.listar().stream()
-                .filter(t -> t.getCategoria().equalsIgnoreCase("Despesa"))
+                .filter(t -> t.getTipo() == TipoTransacao.DESPESA)
                 .toList();
 
     }
@@ -98,7 +93,7 @@ public class ServicoTransacao {
         double totalDespesas= 0;
         ArrayList<Transacao> transacoes = this.repositorio.listar();
         for (int i=0;i< transacoes.size();i++) {
-            if (transacoes.get(i).getCategoria().equalsIgnoreCase("Receita")) {
+            if (transacoes.get(i).getTipo() == TipoTransacao.RECEITA) {
                 totalReceita += transacoes.get(i).getValor();
             }else {
                 totalDespesas += transacoes.get(i).getValor();
