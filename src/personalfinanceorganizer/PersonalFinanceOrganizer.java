@@ -2,6 +2,7 @@ package personalfinanceorganizer;
 
 import java.util.InputMismatchException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class PersonalFinanceOrganizer {
@@ -30,8 +31,8 @@ public class PersonalFinanceOrganizer {
                     System.out.println("------------------------------------");
                     System.out.println("             CADASTRO               ");
                     System.out.println("------------------------------------");
-                    System.out.print("Informe a categoria: [Receita/Despesa]");
-                    String categoria = r.nextLine();
+                    System.out.print("Informe o tipo: [Receita/Despesa]");
+                    TipoTransacao tipo = lerTipo(r);
                     System.out.print("Informe a descrição/nome: ");
                     String descricao = r.nextLine();
                     System.out.print("Informe o valor(ex.: 12,50): ");
@@ -39,7 +40,7 @@ public class PersonalFinanceOrganizer {
                     System.out.print("Informe a data do pagamento ou parcela: ");
                     String data = r.nextLine();
                     System.out.println("-------------------------------------");
-                    Transacao t = new Transacao(categoria, descricao, valor, data);
+                    Transacao t = new Transacao(tipo, descricao, valor, data);
                     try {
                         st.verificaCadastro(t);
                         System.out.println("-------------------------------------");
@@ -172,6 +173,16 @@ public class PersonalFinanceOrganizer {
             }catch ( InputMismatchException e) {
                 r.nextLine();
                 System.out.println("Entrada inválida. Digite apenas números: ");
+            }
+        }
+    }
+    public static TipoTransacao lerTipo(Scanner r) {
+        while (true) {
+            String texto = r.nextLine().trim().toUpperCase();
+            try {
+                return TipoTransacao.valueOf(texto);
+            }catch ( IllegalArgumentException e) {
+                System.out.println("Tipo inválido. Digite Receita ou Despesa: ");
             }
         }
     }

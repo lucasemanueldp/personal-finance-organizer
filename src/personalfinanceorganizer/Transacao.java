@@ -2,14 +2,14 @@ package personalfinanceorganizer;
 public class Transacao {
     //ATRIBUTOS
     private int id;
-    private String categoria;
+    private TipoTransacao tipo;
     private String descricao;
     private double valor;
     private String data;
     
     //CONSTRUTOR
-    public Transacao(String categoria, String descricao, double valor, String data) {
-        this.categoria = categoria;
+    public Transacao(TipoTransacao tipo, String descricao, double valor, String data) {
+        this.tipo = tipo;
         this.descricao = descricao;
         this.valor = valor;
         this.data = data;
@@ -25,12 +25,12 @@ public class Transacao {
     }
     
 
-    public String getCategoria() {
-        return categoria;
+    public TipoTransacao getTipo() {
+        return tipo;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
+    public void setTipo(TipoTransacao tipo) {
+        this.tipo = tipo;
     }
 
     public String getDescricao() {
@@ -59,8 +59,8 @@ public class Transacao {
 
     @Override
     public String toString() {
-        return "\n { " + "ID = " + id + "| Categoria = " + categoria + "| Descrição = " + descricao + "| Valor = " + valor + "| Data = " + data + " }";
+        return "\n { " + "ID = " + id + "| Tipo = " + tipo + "| Descrição = " + descricao + "| Valor = " + valor + "| Data = " + data + " }";
     }
-    
-    
+
+
 }
