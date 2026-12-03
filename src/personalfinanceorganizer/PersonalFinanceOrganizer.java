@@ -1,5 +1,6 @@
 package personalfinanceorganizer;
 
+import java.math.BigDecimal;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Locale;
@@ -36,7 +37,7 @@ public class PersonalFinanceOrganizer {
                     System.out.print("Informe a descrição/nome: ");
                     String descricao = r.nextLine();
                     System.out.print("Informe o valor(ex.: 12,50): ");
-                    double valor = lerDouble(r);
+                    BigDecimal valor = lerDecimal(r);
                     System.out.print("Informe a data do pagamento ou parcela: ");
                     String data = r.nextLine();
                     System.out.println("-------------------------------------");
@@ -128,8 +129,8 @@ public class PersonalFinanceOrganizer {
                     System.out.println("----------------------------------------");
                     System.out.println("                 SALDO                  ");
                     System.out.println("----------------------------------------");
-                    double saldo = st.calcularSaldo();
-                    if (saldo == 0) {
+                    BigDecimal saldo = st.calcularSaldo();
+                    if (saldo.compareTo(BigDecimal.ZERO) == 0) {
                         System.out.println("Seu saldo atual é de R$0,00. Cadastre uma receita.");
                     }else {
                         System.out.println("Seu saldo atual é de R$"+ String.format("%.2f", saldo)+".");
@@ -164,10 +165,10 @@ public class PersonalFinanceOrganizer {
 
         }
     }
-    public static double lerDouble(Scanner r) {
+    public static BigDecimal lerDecimal(Scanner r) {
         while (true) {
             try {
-                double valor = r.nextDouble();
+                BigDecimal valor = r.nextBigDecimal();
                 r.nextLine();
                 return valor;
             }catch ( InputMismatchException e) {

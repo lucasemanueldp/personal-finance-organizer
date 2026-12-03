@@ -1,5 +1,6 @@
 package personalfinanceorganizer;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +15,7 @@ public class ServicoTransacao {
     
     //MÉTODOS
     public void verificaCadastro(Transacao t) {
-        if (t.getValor() <= 0) {
+        if (t.getValor().compareTo(BigDecimal.ZERO) <= 0) {
             throw new IllegalArgumentException("O valor precisa ser maior que zero " +
                     "(ex.: 150,00).");
         }
@@ -25,14 +26,14 @@ public class ServicoTransacao {
         repositorio.cadastrar(t);
 
     }
-    public double calcularSaldo() {
+    public BigDecimal calcularSaldo() {
         ArrayList <Transacao> transacoes = this.repositorio.listar();
-        double saldo= 0;
+        BigDecimal saldo = BigDecimal.ZERO;
         for (int i=0; i< transacoes.size(); i++) {
             if(transacoes.get(i).getTipo() == TipoTransacao.RECEITA) {
-                saldo = saldo + transacoes.get(i).getValor();
+                saldo = saldo.add(transacoes.get(i).getValor());
             }else {
-                saldo = saldo - transacoes.get(i).getValor();
+                saldo = saldo.subtract(transacoes.get(i).getValor());
             }
         }
         return saldo;
@@ -64,12 +65,12 @@ public class ServicoTransacao {
     }
     public List<Transacao> listarMaiorValor() {
         return this.repositorio.listar().stream()
-                .sorted((t1,t2) -> Double.compare(t2.getValor(),t1.getValor()))
+                .sorted((t1,t2) -> t2.getValor().compareTo(t1.getValor()))
                 .toList();
     }
     public List<Transacao> listarMenorValor() {
         return this.repositorio.listar().stream()
-                .sorted((t1,t2) -> Double.compare(t1.getValor(),t2.getValor()))
+                .sorted((t1,t2) -> t1.getValor().compareTo(t2.getValor()))
                 .toList();
     }
 
@@ -88,15 +89,15 @@ public class ServicoTransacao {
     }
 
     public void analisarSaude() {
-        double saldo = calcularSaldo();
-        double totalReceita = 0;
-        double totalDespesas= 0;
+        BigDecimal saldo = calcularSaldo();
+        BigDecimal totalReceita = BigDecimal.ZERO;
+        BigDecimal totalDespesas= BigDecimal.ZERO;
         ArrayList<Transacao> transacoes = this.repositorio.listar();
         for (int i=0;i< transacoes.size();i++) {
             if (transacoes.get(i).getTipo() == TipoTransacao.RECEITA) {
-                totalReceita += transacoes.get(i).getValor();
+                totalReceita = totalReceita.add(transacoes.get(i).getValor());
             }else {
-                totalDespesas += transacoes.get(i).getValor();
+                totalDespesas = totalDespesas.add(transacoes.get(i).getValor());
             }
         }
         System.out.println("----------------------------");
@@ -107,7 +108,7 @@ public class ServicoTransacao {
         System.out.println("Saldo Atual:    R$ " + String.format("%.2f", saldo));
         System.out.println("----------------------------");
         
-        if (saldo > 0) {
+        if (saldo.compareTo(BigDecimal.ZERO) > 0) {
         System.out.println("""
         =============================================================================
         🟢 PARABÉNS! Seu saldo está positivo.
@@ -132,13 +133,13 @@ public class ServicoTransacao {
 
         =============================================================================
         """);
-        } else if (saldo < 0) {
+        } else if (saldo.compareTo(BigDecimal.ZERO) < 0) {
         System.out.println("""
         🔴 ATENÇÃO! Seu saldo está negativo.
         """);
 
         System.out.println("Suas despesas superam suas receitas em R$ "
-        + String.format("%.2f", Math.abs(saldo)));
+        + String.format("%.2f", saldo.abs()));
 
         System.out.println("""
 

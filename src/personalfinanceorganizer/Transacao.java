@@ -1,14 +1,17 @@
 package personalfinanceorganizer;
+
+import java.math.BigDecimal;
+
 public class Transacao {
     //ATRIBUTOS
     private int id;
     private TipoTransacao tipo;
     private String descricao;
-    private double valor;
+    private BigDecimal valor;
     private String data;
     
     //CONSTRUTOR
-    public Transacao(TipoTransacao tipo, String descricao, double valor, String data) {
+    public Transacao(TipoTransacao tipo, String descricao, BigDecimal valor, String data) {
         this.tipo = tipo;
         this.descricao = descricao;
         this.valor = valor;
@@ -41,11 +44,11 @@ public class Transacao {
         this.descricao = descricao;
     }
 
-    public double getValor() {
+    public BigDecimal getValor() {
         return valor;
     }
 
-    public void setValor(double valor) {
+    public void setValor(BigDecimal valor) {
         this.valor = valor;
     }
 
