@@ -1,6 +1,8 @@
 package personalfinanceorganizer;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Transacao {
     //ATRIBUTOS
@@ -8,10 +10,10 @@ public class Transacao {
     private TipoTransacao tipo;
     private String descricao;
     private BigDecimal valor;
-    private String data;
+    private LocalDate data;
     
     //CONSTRUTOR
-    public Transacao(TipoTransacao tipo, String descricao, BigDecimal valor, String data) {
+    public Transacao(TipoTransacao tipo, String descricao, BigDecimal valor, LocalDate data) {
         this.tipo = tipo;
         this.descricao = descricao;
         this.valor = valor;
@@ -52,17 +54,17 @@ public class Transacao {
         this.valor = valor;
     }
 
-    public String getData() {
+    public LocalDate getData() {
         return data;
     }
 
-    public void setData(String data) {
+    public void setData(LocalDate data) {
         this.data = data;
     }
 
     @Override
     public String toString() {
-        return "\n { " + "ID = " + id + "| Tipo = " + tipo + "| Descrição = " + descricao + "| Valor = " + valor + "| Data = " + data + " }";
+        return "\n { " + "ID = " + id + "| Tipo = " + tipo + "| Descrição = " + descricao + "| Valor = " + valor + "| Data = " + data.format(DateTimeFormatter.ofPattern("dd/MM/yyyy")) + " }";
     }
 
 
