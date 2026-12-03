@@ -1,6 +1,9 @@
 package personalfinanceorganizer;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.InputMismatchException;
 import java.util.List;
 import java.util.Locale;
@@ -39,7 +42,7 @@ public class PersonalFinanceOrganizer {
                     System.out.print("Informe o valor(ex.: 12,50): ");
                     BigDecimal valor = lerDecimal(r);
                     System.out.print("Informe a data do pagamento ou parcela: ");
-                    String data = r.nextLine();
+                    LocalDate data = lerData(r);
                     System.out.println("-------------------------------------");
                     Transacao t = new Transacao(tipo, descricao, valor, data);
                     try {
@@ -184,6 +187,20 @@ public class PersonalFinanceOrganizer {
                 return TipoTransacao.valueOf(texto);
             }catch ( IllegalArgumentException e) {
                 System.out.println("Tipo inválido. Digite Receita ou Despesa: ");
+            }
+        }
+    }
+    public static LocalDate lerData(Scanner r) {
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        while (true) {
+            String texto = r.nextLine().trim();
+            if(texto.isEmpty()) {
+                return  LocalDate.now();
+            }
+            try {
+                return LocalDate.parse(texto, formato);
+            }catch ( DateTimeParseException e) {
+                System.out.print("Data inválida. Use dd/mm/aaaa (ou Enter para hoje): ");
             }
         }
     }
