@@ -1,4 +1,10 @@
-package personalfinanceorganizer;
+package personalfinanceorganizer.ui;
+
+import personalfinanceorganizer.exception.TransacaoNaoEncontradaException;
+import personalfinanceorganizer.model.Transacao;
+import personalfinanceorganizer.repository.RepositorioTransacao;
+import personalfinanceorganizer.model.TipoTransacao;
+import personalfinanceorganizer.service.ServicoTransacao;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -6,7 +12,6 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.InputMismatchException;
 import java.util.List;
-import java.util.Locale;
 import java.util.Scanner;
 
 public class PersonalFinanceOrganizer {
