@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- QUEM é o projeto: o "endereço" dele -->
+    <groupId>com.lucasemanueldp</groupId>
+    <artifactId>personal-finance-organizer</artifactId>
+    <version>0.5.0-SNAPSHOT</version>
+
+    <!-- CONFIGURAÇÕES: versão do Java e codificação dos acentos -->
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <!-- INGREDIENTES: as bibliotecas. Vazio por enquanto;
+         aqui vão entrar o driver do PostgreSQL e o JUnit -->
+    <dependencies>
+    </dependencies>
+</project>

@@ -1,4 +1,8 @@
-package personalfinanceorganizer;
+package personalfinanceorganizer.service;
+
+import personalfinanceorganizer.model.TipoTransacao;
+import personalfinanceorganizer.model.Transacao;
+import personalfinanceorganizer.repository.RepositorioTransacao;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

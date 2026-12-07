@@ -1,10 +1,13 @@
-package personalfinanceorganizer;
+package personalfinanceorganizer.repository;
+
+import personalfinanceorganizer.model.Transacao;
+import personalfinanceorganizer.exception.TransacaoNaoEncontradaException;
 
 import java.util.ArrayList;
 
 public class RepositorioTransacao {
     //ATRIBUTOS
-    private ArrayList<Transacao> transacoes; 
+    private ArrayList<Transacao> transacoes;
     private int proximoId;
     
     //CONSTRUTOR
